@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Preview Panel
+   ========================================================================== */
+
+.preview-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+/* ---- Video container ---- */
+
+.preview-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #000;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.preview-video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---- Canvas overlay (text rendering) ---- */
+
+.preview-canvas-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---- Audio visualization placeholder ---- */
+
+.preview-audio-viz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  color: var(--text-muted);
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.preview-audio-viz svg {
+  opacity: 0.4;
+}
+
+/* ---- Empty state ---- */
+
+.preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  color: var(--text-muted);
+  width: 100%;
+  height: 100%;
+  font-size: var(--text-sm);
+}
+
+.preview-empty svg {
+  opacity: 0.3;
+}
+
+/* ---- Scrubber ---- */
+
+.preview-scrubber {
+  position: relative;
+  height: 6px;
+  background-color: var(--bg-darkest);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: height var(--transition-fast);
+}
+
+.preview-scrubber:hover {
+  height: 10px;
+}
+
+.preview-scrubber-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+.preview-scrubber-handle {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  background-color: var(--accent);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.preview-scrubber:hover .preview-scrubber-handle {
+  opacity: 1;
+}
+
+/* ---- Transport controls ---- */
+
+.preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--border-color);
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  min-height: 36px;
+}
+
+.preview-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.preview-controls-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Play button (slightly bigger) */
+.preview-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.preview-play-btn:hover {
+  background-color: var(--surface-hover);
+  color: var(--accent);
+}
+
+.preview-play-btn:active {
+  background-color: var(--surface-active);
+}
+
+/* ---- Timecode ---- */
+
+.preview-timecode {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 0;
+  text-align: center;
+}
+
+/* ---- Volume slider ---- */
+
+.preview-volume {
+  width: 64px;
+  height: 4px;
+  flex-shrink: 0;
+}
+
+/* ---- Fullscreen adjustments ---- */
+
+.preview-panel:fullscreen {
+  background-color: #000;
+}
+
+.preview-panel:fullscreen .preview-container {
+  flex: 1;
+}
+
+.preview-panel:fullscreen .preview-controls {
+  background-color: rgba(22, 33, 62, 0.9);
+}
+
+.preview-panel:fullscreen .panel-header {
+  background-color: rgba(22, 33, 62, 0.9);
+}

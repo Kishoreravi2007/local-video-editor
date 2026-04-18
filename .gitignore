@@ -1,0 +1,40 @@
+node_modules/
+dist/
+dist-electron/
+release/
+build/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+backend/projects/
+backend/media/
+backend/ai_outputs/
+
+# Binaries
+backend/ffmpeg.exe
+backend/ffprobe.exe
+
+# PyInstaller
+*.spec
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Claude
+.claude/
